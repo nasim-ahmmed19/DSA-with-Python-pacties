@@ -31,7 +31,15 @@ class SLL:
     # INSERT
     def insert(self,val,position):
         new_node=Node(val)
-        if position==0:
+        if position <0:
+            print(f'Erorr position {position}.Please type correct position.')
+            return
+        if self.head==None:
+            if position==0:
+                self.head=new_node
+            else:
+                print('SLL is empty .Please type correct index.')
+        elif position==0:
             new_node.next=self.head
             self.head=new_node
         else:
@@ -45,50 +53,52 @@ class SLL:
             prev.next=new_node
             new_node.next=curr
 
+    # DELETE
     def delete(self,val):
-        temp=self.head
-        if temp==None:
-            print(f'Singly Linked list is emptey.Can not delete {val}.')
-        elif temp.next is not None:
-            if temp.val==val:
-                self.head=temp.next
-                return
+        curr=self.head
+        if curr==None:
+            print('SLL is empty cannot found any deletable Node.')
+        
+        elif curr.next is not None:
+            if curr.val==val:
+                self.head=curr.next
             else:
                 found=False
                 prev=None
-                while temp is not None:
-                    if temp.val==val:
+                while curr is not None:
+                    if curr.val==val:
                         found=True
                         break
-                    prev=temp
-                    temp=temp.next
+                    prev=curr
+                    curr=curr.next
                 if found:
-                    prev.next=temp.next
-                    return
+                    prev.next=curr.next
                 else:
-                    print(f'No NODE have value {val}. So Node not Found.')
+                    print(f"Node with value {val} not found.")
+
         else:
-            if temp.val==val:
-                temp=None
+            if curr.val==val:
                 self.head=None
-                return
             else:
-                print(f'No NODE have value {val}. So Node not Found.')
+                print(f"Node with value {val} not found.")
 
 
 
 obj=SLL()
-# obj.append(5)
-# obj.append(7)
+obj.append(5)
+obj.append(7)
 # obj.append(8)
 # obj.append(9)
 # obj.append(10)
-# obj.insert(6,1)
+obj.insert(8,-4)
 # obj.insert(11,6)
 # obj.insert(4,0)
-# obj.delete(4)
-# obj.delete(12)
-obj.delete(5)
+# obj.append(5)
+# obj.insert(7,4)
+
+# obj.delete(5)
+# obj.delete(5)
+
 
 obj.traversal()
 
